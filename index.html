@@ -1,267 +1,53 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Orvix - Joue. Compétis. Gagne.</title>
+<title>Orvix - Tournois Gaming</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid #252525}
+.logo{font-size:28px;font-weight:900;font-style:italic}
+.logo span,.red{color:#ed2634}
+button{background:#e52632;color:white;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}
+button:hover{background:#ff3542}
+.secondary{background:#242424}
+.container{max-width:900px;margin:auto;padding:22px}
+.page{display:none}
+.page.active{display:block}
+.hero{padding:35px 0}
+.hero small{color:#ed2634;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:38px;margin:15px 0;line-height:1.15}
+.description{color:#aaa;line-height:1.6}
+.card{background:#171717;border:1px solid #303030;border-radius:14px;padding:20px;margin-bottom:15px}
+.game{display:flex;align-items:center;gap:15px;margin:16px 0}
+.game-icon{font-size:34px}
+.game-info{flex:1}
+.game-info p{color:#999;font-size:13px;margin-top:5px}
+input{display:block;width:100%;padding:14px;background:#101010;border:1px solid #444;border-radius:8px;color:white;margin:8px 0 18px;font-size:15px}
+label{color:#ccc;font-size:14px}
+.payment{text-align:center;padding:25px}
+.whatsapp{
+display:block;
+background:#168b4b;
+color:white;
+text-decoration:none;
+text-align:center;
+border-radius:9px;
+padding:15px;
+font-weight:bold;
+margin-top:18px;
 }
-
-body {
-    background: #080607;
-    color: white;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-    border-bottom: 1px solid #321014;
-}
-
-.logo {
-    font-size: 38px;
-    font-weight: 900;
-    font-style: italic;
-}
-
-.logo span {
-    color: #ff1028;
-}
-
-.profile {
-    border: 2px solid #ff1028;
-    border-radius: 50%;
-    padding: 10px;
-    cursor: pointer;
-    font-size: 22px;
-}
-
-.container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
-}
-
-.hero {
-    padding: 45px 15px;
-    background: linear-gradient(120deg, #250006, #080607);
-    border-radius: 18px;
-    margin-bottom: 30px;
-}
-
-.hero h1 {
-    font-size: 42px;
-    margin-bottom: 12px;
-}
-
-.hero h1 span {
-    color: #ff1028;
-}
-
-.hero p {
-    color: #ccc;
-    font-size: 17px;
-}
-
-.game-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    background: linear-gradient(110deg, #111827, #130509);
-    border: 2px solid #ff1028;
-    border-radius: 22px;
-    padding: 25px;
-    margin-bottom: 25px;
-    box-shadow: 0 0 15px #ff102833;
-}
-
-.game-card h2 {
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.game-card p {
-    color: #ccc;
-    margin-bottom: 20px;
-}
-
-.game-icon {
-    font-size: 65px;
-}
-
-button {
-    border: none;
-    background: linear-gradient(90deg, #ff001e, #c90019);
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    padding: 15px 25px;
-    border-radius: 30px;
-    cursor: pointer;
-}
-
-button:hover {
-    filter: brightness(1.2);
-}
-
-.full {
-    width: 100%;
-    margin-top: 15px;
-}
-
-.info {
-    background: #171519;
-    border-left: 5px solid #ff1028;
-    padding: 20px;
-    border-radius: 12px;
-    margin-top: 25px;
-    color: #ddd;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-.panel {
-    background: #111014;
-    border: 1px solid #69202a;
-    border-radius: 20px;
-    padding: 25px;
-    margin-top: 25px;
-    box-shadow: 0 0 20px #ff102822;
-}
-
-.panel h2 {
-    margin-bottom: 20px;
-    text-align: center;
-}
-
-input {
-    width: 100%;
-    padding: 16px;
-    margin: 10px 0;
-    border-radius: 10px;
-    border: 1px solid #444;
-    background: #1b1a20;
-    color: white;
-    font-size: 16px;
-}
-
-input:focus {
-    outline: 1px solid #ff1028;
-}
-
-.price {
-    background: #a90016;
-    text-align: center;
-    padding: 18px;
-    border-radius: 12px;
-    font-size: 25px;
-    font-weight: bold;
-    margin: 20px 0;
-}
-
-.phone {
-    border: 2px solid #ff1028;
-    border-radius: 15px;
-    padding: 20px;
-    text-align: center;
-    font-size: 27px;
-    font-weight: bold;
-    margin: 20px 0;
-    background: #090809;
-    letter-spacing: 1px;
-}
-
-.orange {
-    color: #ff9d00;
-    text-align: center;
-    font-weight: bold;
-    font-size: 20px;
-}
-
-.steps {
-    line-height: 1.8;
-    color: #ddd;
-    margin: 20px 0;
-}
-
-.success {
-    text-align: center;
-    padding: 30px 10px;
-}
-
-.success .trophy {
-    font-size: 75px;
-    margin-bottom: 20px;
-}
-
-.success h2 {
-    color: #ffcf00;
-}
-
-.schedule {
-    background: #1a1115;
-    border: 1px solid #a90016;
-    border-radius: 15px;
-    padding: 20px;
-    margin-top: 25px;
-    line-height: 2;
-}
-
-.small {
-    color: #aaa;
-    font-size: 13px;
-    text-align: center;
-    margin-top: 20px;
-}
-
-.back {
-    background: #28252a;
-    margin-top: 20px;
-}
-
-.hidden {
-    display: none;
-}
-
-@media(max-width: 600px) {
-    .hero h1 {
-        font-size: 34px;
-    }
-
-    .game-card {
-        padding: 18px;
-    }
-
-    .game-card h2 {
-        font-size: 22px;
-    }
-
-    .game-icon {
-        font-size: 45px;
-    }
-
-    .logo {
-        font-size: 30px;
-    }
-
-    .phone {
-        font-size: 21px;
-    }
+.whatsapp:hover{background:#1ca85b}
+.notice{font-size:13px;color:#aaa;line-height:1.6;margin-top:15px}
+footer{text-align:center;padding:25px;color:#666;font-size:12px;border-top:1px solid #222;margin-top:30px}
+@media(max-width:500px){
+.hero h1{font-size:32px}
+.game{flex-wrap:wrap}
+.game button{width:100%}
 }
 </style>
 </head>
@@ -269,321 +55,172 @@ input:focus {
 <body>
 
 <header>
-    <div class="logo">Orvi<span>x</span></div>
-    <div class="profile" onclick="showProfile()">👤</div>
+<div class="logo">ORVIX<span>.</span></div>
+<button class="secondary" onclick="showProfile()">Mon profil</button>
 </header>
 
 <div class="container">
 
-<!-- ACCUEIL -->
 <section id="home" class="page active">
+<div class="hero">
+<small>LA COMPÉTITION COMMENCE ICI</small>
+<h1>Joue. Gagne.<br><span class="red">Impose-toi.</span></h1>
+<p class="description">Rejoins les tournois Orvix et affronte d'autres joueurs.</p>
+</div>
 
-    <div class="hero">
-        <h1>Bienvenue sur<br><span>Orvix !</span></h1>
-        <p>Choisis ton jeu et participe dès maintenant !</p>
-    </div>
+<div class="card">
+<h2>Choisis ton jeu</h2>
 
-    <div class="game-card">
-        <div>
-            <div class="game-icon">🎲👑</div>
-            <h2>Ludo King</h2>
-            <p>Affronte des joueurs et remporte la cagnotte !</p>
-            <button onclick="selectGame('Ludo King')">
-                Participer ❯
-            </button>
-        </div>
-    </div>
+<div class="game">
+<div class="game-icon">🎲</div>
+<div class="game-info"><h3>Ludo King</h3><p>Tournoi de Ludo</p></div>
+<button onclick="selectGame('Ludo King')">Participer</button>
+</div>
 
-    <div class="game-card">
-        <div>
-            <div class="game-icon">⚽🏆</div>
-            <h2>eFootball</h2>
-            <p>Montre ton niveau et gagne gros !</p>
-            <button onclick="selectGame('eFootball')">
-                Participer ❯
-            </button>
-        </div>
-    </div>
+<div class="game">
+<div class="game-icon">⚽</div>
+<div class="game-info"><h3>eFootball</h3><p>Tournoi de football</p></div>
+<button onclick="selectGame('eFootball')">Participer</button>
+</div>
 
-    <div class="game-card">
-        <div>
-            <div class="game-icon">🎯🔫</div>
-            <h2>PUBG Mobile</h2>
-            <p>Affronte les autres joueurs et prouve ton talent !</p>
-            <button onclick="selectGame('PUBG Mobile')">
-                Participer ❯
-            </button>
-        </div>
-    </div>
+<div class="game">
+<div class="game-icon">🔫</div>
+<div class="game-info"><h3>PUBG Mobile</h3><p>Tournoi Battle Royale</p></div>
+<button onclick="selectGame('PUBG Mobile')">Participer</button>
+</div>
 
-    <div class="game-card">
-        <div>
-            <div class="game-icon">🔥🎮</div>
-            <h2>Free Fire</h2>
-            <p>Entre dans l'arène et tente de gagner !</p>
-            <button onclick="selectGame('Free Fire')">
-                Participer ❯
-            </button>
-        </div>
-    </div>
+<div class="game">
+<div class="game-icon">🔥</div>
+<div class="game-info"><h3>Free Fire</h3><p>Tournoi Battle Royale</p></div>
+<button onclick="selectGame('Free Fire')">Participer</button>
+</div>
+</div>
 
-    <div class="info">
-        ℹ️ Crée ton compte pour commencer et reste connecté pour ne rien manquer !
-    </div>
+<p class="description" style="text-align:center">
+Frais de participation : 500 FCFA
+</p>
 </section>
 
-<!-- PROFIL -->
 <section id="profile" class="page">
-    <div class="panel">
-        <h2>Mon compte Orvix</h2>
-        <div id="profileContent"></div>
-        <button class="full back" onclick="showPage('home')">
-            Retour à l'accueil
-        </button>
-    </div>
+<button class="secondary" onclick="showPage('home')">Retour</button>
+<h1 style="margin:25px 0">Mon profil</h1>
+<div class="card">
+<h2 id="profileName">Joueur</h2>
+<p class="description" id="profileGame">Aucune inscription</p>
+<p class="description" id="profileStatus"></p>
+</div>
+<button class="secondary" onclick="logout()">Déconnexion</button>
 </section>
 
-<!-- TOURNOI -->
-<section id="tournament" class="page">
-    <div class="panel">
-        <h2 id="gameTitle">Tournoi</h2>
-
-        <p style="text-align:center;color:#ccc">
-            Affronte les meilleurs joueurs et tente de remporter le gros lot !
-        </p>
-
-        <div class="price">🏆 Participation : 500 FCFA</div>
-
-        <p class="steps">
-            • Choisis ton tournoi.<br>
-            • Crée ton compte Orvix.<br>
-            • Envoie les frais de participation.<br>
-            • Confirme ton envoi pour terminer ton inscription.
-        </p>
-
-        <button class="full" onclick="showPage('register')">
-            Participer maintenant ❯
-        </button>
-
-        <button class="full back" onclick="showPage('home')">
-            Retour
-        </button>
-    </div>
-</section>
-
-<!-- CREATION DE COMPTE -->
 <section id="register" class="page">
-    <div class="panel">
-        <h2>Créer votre compte</h2>
+<button class="secondary" onclick="showPage('home')">Retour</button>
+<h1 style="margin:25px 0">Créer ton compte</h1>
+<p class="description" id="selectedGameText"></p>
 
-        <p style="text-align:center;color:#bbb">
-            Choisissez un nom d'utilisateur et un mot de passe.
-        </p>
+<div class="card">
+<label>Nom du joueur</label>
+<input type="text" id="username" placeholder="Entre ton pseudo">
 
-        <input id="username" type="text" placeholder="Nom d'utilisateur">
-        <input id="password" type="password" placeholder="Mot de passe">
+<label>Mot de passe</label>
+<input type="password" id="password" placeholder="Entre ton mot de passe">
 
-        <button class="full" onclick="createAccount()">
-            Créer mon compte
-        </button>
-
-        <p class="small">
-            Votre compte sera créé avant le paiement.
-        </p>
-
-        <button class="full back" onclick="showPage('tournament')">
-            Retour
-        </button>
-    </div>
+<button style="width:100%" onclick="createAccount()">Continuer</button>
+</div>
 </section>
 
-<!-- PAIEMENT -->
 <section id="payment" class="page">
-    <div class="panel">
-        <h2>💳 Paiement Orange Money</h2>
+<button class="secondary" onclick="showPage('register')">Retour</button>
+<h1 style="margin:25px 0">Dernière étape</h1>
 
-        <p style="text-align:center">
-            Envoyez l'argent au numéro suivant :
-        </p>
+<div class="card payment">
+<div style="font-size:50px">📱</div>
+<h2 style="margin:15px 0">Envoie ton numéro</h2>
 
-        <div class="phone">
-            +223 71 03 22 22
-        </div>
+<p class="description">
+Une demande de retrait de 500 FCFA sera ensuite transmise pour traitement.
+</p>
 
-        <div class="orange">🟠 Orange Money</div>
+<a
+class="whatsapp"
+href="https://wa.me/22371032222?text=Mon%20num%C3%A9ro%20de%20t%C3%A9l%C3%A9phone%20%3A%20&utm_source=chatgpt.com"
+target="_blank"
+rel="noopener"
+>
+Envoyer mon numéro sur WhatsApp
+</a>
+</div>
 
-        <div class="price">
-            Montant à envoyer : 500 FCFA
-        </div>
-
-        <div class="steps">
-            <p>🔴 1. Envoyez exactement 500 FCFA au numéro ci-dessus avec Orange Money.</p>
-            <p>🔴 2. Après l'envoi, cliquez sur le bouton ci-dessous.</p>
-        </div>
-
-        <button class="full" onclick="confirmPayment()">
-            ✓ J'ai envoyé l'argent
-        </button>
-
-        <p class="small">
-            En cliquant, vous confirmez avoir effectué le transfert.
-        </p>
-    </div>
-</section>
-
-<!-- CONFIRMATION -->
-<section id="confirmation" class="page">
-    <div class="panel success">
-        <div class="trophy">🏆</div>
-
-        <h2>Inscription confirmée !</h2>
-
-        <p style="color:#ccc;margin-top:15px">
-            Ton compte est maintenant activé et tu es inscrit au tournoi.
-        </p>
-
-        <div class="schedule">
-            📅 <strong>Début de la compétition :</strong><br>
-            Dimanche 27 décembre 2026<br>
-            🕗 <strong>Heure :</strong> 20h00 (GMT)
-        </div>
-
-        <button class="full" onclick="showPage('home')">
-            Retour à l'accueil
-        </button>
-    </div>
+<p class="notice">
+WhatsApp s'ouvrira avec le message « Mon numéro de téléphone : » déjà écrit.
+Inscris ton numéro dans le message puis appuie sur Envoyer.
+</p>
 </section>
 
 </div>
+
+<footer>ORVIX © 2026 - Tous droits réservés</footer>
 
 <script>
 let selectedGame = "";
 let currentUser = null;
 
-function showPage(pageId) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
+function showPage(pageId){
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+document.getElementById(pageId).classList.add("active");
 }
 
-function selectGame(game) {
-    selectedGame = game;
-    document.getElementById("gameTitle").textContent = game;
-    showPage("tournament");
+function selectGame(game){
+selectedGame=game;
+document.getElementById("selectedGameText").textContent=
+"Jeu sélectionné : "+game;
+showPage("register");
 }
 
-function createAccount() {
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
+function createAccount(){
+const username=document.getElementById("username").value.trim();
+const password=document.getElementById("password").value;
 
-    // Aucune vérification des champs :
-    // le joueur peut passer à l'étape suivante.
-
-    const accounts = JSON.parse(
-        localStorage.getItem("orvix_accounts") || "[]"
-    );
-
-    const account = {
-        username: username || "Joueur",
-        password: password,
-        game: selectedGame,
-        status: "En attente de paiement"
-    };
-
-    accounts.push(account);
-
-    localStorage.setItem(
-        "orvix_accounts",
-        JSON.stringify(accounts)
-    );
-
-    currentUser = account;
-
-    document.getElementById("username").value = "";
-    document.getElementById("password").value = "";
-
-    showPage("payment");
+if(!username || !password){
+alert("Entre ton pseudo et ton mot de passe.");
+return;
 }
 
-function confirmPayment() {
-    if (!currentUser) {
-        showPage("register");
-        return;
-    }
+currentUser={
+username:username,
+game:selectedGame,
+status:"En attente de traitement"
+};
 
-    currentUser.status = "Inscription confirmée";
-    currentUser.game = selectedGame;
+document.getElementById("username").value="";
+document.getElementById("password").value="";
 
-    const accounts = JSON.parse(
-        localStorage.getItem("orvix_accounts") || "[]"
-    );
-
-    const index = accounts.findIndex(account =>
-        account.username === currentUser.username
-    );
-
-    if (index !== -1) {
-        accounts[index] = currentUser;
-        localStorage.setItem(
-            "orvix_accounts",
-            JSON.stringify(accounts)
-        );
-    }
-
-    showPage("confirmation");
+showPage("payment");
 }
 
-function showProfile() {
-    const content = document.getElementById("profileContent");
-
-    if (!currentUser) {
-        content.innerHTML = `
-            <p style="text-align:center;color:#ccc">
-                Tu n'es pas connecté.
-            </p>
-
-            <button class="full" onclick="showPage('register')">
-                Créer un compte
-            </button>
-        `;
-    } else {
-        content.innerHTML = `
-            <h3 style="text-align:center;margin:20px">
-                👤 ${escapeHTML(currentUser.username)}
-            </h3>
-
-            <p style="text-align:center;color:#ccc">
-                Jeu : ${escapeHTML(currentUser.game || "Aucun")}
-            </p>
-
-            <p style="text-align:center;margin-top:15px">
-                Statut : ${escapeHTML(currentUser.status)}
-            </p>
-
-            <button class="full" onclick="logout()">
-                Se déconnecter
-            </button>
-        `;
-    }
-
-    showPage("profile");
+function showProfile(){
+if(!currentUser){
+showPage("register");
+return;
 }
 
-function logout() {
-    currentUser = null;
-    showPage("home");
+document.getElementById("profileName").textContent=
+currentUser.username;
+
+document.getElementById("profileGame").textContent=
+currentUser.game;
+
+document.getElementById("profileStatus").textContent=
+currentUser.status;
+
+showPage("profile");
 }
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+function logout(){
+currentUser=null;
+selectedGame="";
+showPage("home");
 }
 </script>
 
