@@ -4,225 +4,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Orvix - Tournois Gaming</title>
-
+<title>ORVIX - Tournois Gaming</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#090909;color:white;font-family:Arial,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid #252525}
-.logo{font-size:28px;font-weight:900;font-style:italic}
-.logo span,.red{color:#ed2634}
-button{background:#e52632;color:white;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}
-button:hover{background:#ff3542}
-.secondary{background:#242424}
-.container{max-width:900px;margin:auto;padding:22px}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#090909;color:white;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.logo{font-size:29px;font-weight:900;letter-spacing:2px}
+.red{color:#ff303b}
+.panel{background:#171717;border:1px solid #333;border-radius:15px;padding:18px;margin:14px 0}
 .page{display:none}
 .page.active{display:block}
-.hero{padding:35px 0}
-.hero small{color:#ed2634;font-weight:bold;letter-spacing:2px}
-.hero h1{font-size:38px;margin:15px 0;line-height:1.15}
-.description{color:#aaa;line-height:1.6}
-.card{background:#171717;border:1px solid #303030;border-radius:14px;padding:20px;margin-bottom:15px}
-.game{display:flex;align-items:center;gap:15px;margin:16px 0}
-.game-icon{font-size:34px}
-.game-info{flex:1}
-.game-info p{color:#999;font-size:13px;margin-top:5px}
-input{display:block;width:100%;padding:14px;background:#101010;border:1px solid #444;border-radius:8px;color:white;margin:8px 0 18px;font-size:15px}
-label{color:#ccc;font-size:14px}
-.payment{text-align:center;padding:25px}
-.whatsapp{
-display:block;
-background:#168b4b;
-color:white;
-text-decoration:none;
-text-align:center;
-border-radius:9px;
-padding:15px;
-font-weight:bold;
-margin-top:18px;
-}
-.whatsapp:hover{background:#1ca85b}
-.notice{font-size:13px;color:#aaa;line-height:1.6;margin-top:15px}
-footer{text-align:center;padding:25px;color:#666;font-size:12px;border-top:1px solid #222;margin-top:30px}
-@media(max-width:500px){
-.hero h1{font-size:32px}
-.game{flex-wrap:wrap}
-.game button{width:100%}
-}
+.hero{text-align:center;padding:30px 15px}
+.hero h1{font-size:30px}
+.price{font-size:30px;font-weight:900;color:#ff303b;margin-top:20px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.game{background:#202020;border:1px solid #444;border-radius:12px;padding:20px 10px;text-align:center;cursor:pointer}
+.game.active{border:2px solid #ff303b;background:#301518}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#e51e2a;color:white;font-weight:bold;font-size:15px;margin-top:13px;cursor:pointer}
+button.secondary{background:#252525;border:1px solid #444}
+input{width:100%;padding:14px;background:#252525;color:white;border:1px solid #444;border-radius:9px;margin:8px 0 15px}
+.small{font-size:13px;color:#aaa;line-height:1.6}
+footer{text-align:center;color:#666;font-size:12px;margin:35px 0 15px}
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="logo">ORVIX<span>.</span></div>
-<button class="secondary" onclick="showProfile()">Mon profil</button>
+ <div class="logo">ORV<span class="red">IX</span></div>
+ <div class="small">TOURNOIS GAMING</div>
 </header>
 
-<div class="container">
-
 <section id="home" class="page active">
-<div class="hero">
-<small>LA COMPÉTITION COMMENCE ICI</small>
-<h1>Joue. Gagne.<br><span class="red">Impose-toi.</span></h1>
-<p class="description">Rejoins les tournois Orvix et affronte d'autres joueurs.</p>
-</div>
+ <div class="panel hero">
+  <div class="red"><b>BIENVENUE SUR ORVIX</b></div>
+  <h1>À TOI DE JOUER.</h1>
+  <p class="small">Participe aux tournois et tente de remporter la victoire.</p>
+  <div class="price">100 000 FCFA</div>
+  <div class="small">Prix à remporter</div>
+  <div class="price" style="font-size:22px">500 FCFA</div>
+  <div class="small">Frais de participation</div>
+ </div>
 
-<div class="card">
-<h2>Choisis ton jeu</h2>
-
-<div class="game">
-<div class="game-icon">🎲</div>
-<div class="game-info"><h3>Ludo King</h3><p>Tournoi de Ludo</p></div>
-<button onclick="selectGame('Ludo King')">Participer</button>
-</div>
-
-<div class="game">
-<div class="game-icon">⚽</div>
-<div class="game-info"><h3>eFootball</h3><p>Tournoi de football</p></div>
-<button onclick="selectGame('eFootball')">Participer</button>
-</div>
-
-<div class="game">
-<div class="game-icon">🔫</div>
-<div class="game-info"><h3>PUBG Mobile</h3><p>Tournoi Battle Royale</p></div>
-<button onclick="selectGame('PUBG Mobile')">Participer</button>
-</div>
-
-<div class="game">
-<div class="game-icon">🔥</div>
-<div class="game-info"><h3>Free Fire</h3><p>Tournoi Battle Royale</p></div>
-<button onclick="selectGame('Free Fire')">Participer</button>
-</div>
-</div>
-
-<p class="description" style="text-align:center">
-Frais de participation : 500 FCFA
-</p>
-</section>
-
-<section id="profile" class="page">
-<button class="secondary" onclick="showPage('home')">Retour</button>
-<h1 style="margin:25px 0">Mon profil</h1>
-<div class="card">
-<h2 id="profileName">Joueur</h2>
-<p class="description" id="profileGame">Aucune inscription</p>
-<p class="description" id="profileStatus"></p>
-</div>
-<button class="secondary" onclick="logout()">Déconnexion</button>
+ <h2>Choisis ton jeu</h2>
+ <div class="games">
+  <div class="game" data-game="Ludo King" onclick="selectGame(this)">🎲<br><b>Ludo King</b></div>
+  <div class="game" data-game="eFootball" onclick="selectGame(this)">⚽<br><b>eFootball</b></div>
+  <div class="game" data-game="PUBG Mobile" onclick="selectGame(this)">🎯<br><b>PUBG Mobile</b></div>
+  <div class="game" data-game="Free Fire" onclick="selectGame(this)">🔥<br><b>Free Fire</b></div>
+ </div>
+ <button onclick="goRegister()">Continuer</button>
+ <button class="secondary" onclick="showPage('profile')">Mon profil</button>
 </section>
 
 <section id="register" class="page">
-<button class="secondary" onclick="showPage('home')">Retour</button>
-<h1 style="margin:25px 0">Créer ton compte</h1>
-<p class="description" id="selectedGameText"></p>
-
-<div class="card">
-<label>Nom du joueur</label>
-<input type="text" id="username" placeholder="Entre ton pseudo">
-
-<label>Mot de passe</label>
-<input type="password" id="password" placeholder="Entre ton mot de passe">
-
-<button style="width:100%" onclick="createAccount()">Continuer</button>
-</div>
+ <div class="panel">
+  <h2>Créer ton compte</h2>
+  <p class="small">Jeu sélectionné : <b id="chosenGame" class="red">—</b></p>
+  <label>Ton pseudo</label>
+  <input id="pseudo" placeholder="Entre ton pseudo">
+  <label>Mot de passe</label>
+  <input id="password" type="password" placeholder="Choisis un mot de passe">
+  <button onclick="createAccount()">Continuer</button>
+  <button class="secondary" onclick="showPage('home')">Retour</button>
+ </div>
 </section>
 
 <section id="payment" class="page">
-<button class="secondary" onclick="showPage('register')">Retour</button>
-<h1 style="margin:25px 0">Dernière étape</h1>
+ <div class="panel">
+  <div class="red"><b>DERNIÈRE ÉTAPE</b></div>
+  <h2>Confirme ta participation</h2>
+  <p class="small">Pour terminer ton inscription, envoie ton numéro de téléphone directement sur WhatsApp.</p>
 
-<div class="card payment">
-<div style="font-size:50px">📱</div>
-<h2 style="margin:15px 0">Envoie ton numéro</h2>
+  <div class="panel" style="text-align:center">
+   <div class="small">Prix du tournoi</div>
+   <div class="price">100 000 FCFA</div>
+   <div class="small">À remporter</div>
+   <hr style="border-color:#333;margin:15px 0">
+   <div class="small">Frais de participation</div>
+   <div class="price" style="font-size:24px">500 FCFA</div>
+  </div>
 
-<p class="description">
-Une demande de retrait de 500 FCFA sera ensuite transmise pour traitement.
-</p>
+  <p class="small">Après l'envoi de ton numéro, ta demande sera prise en charge sous 15 minutes.</p>
 
-<a
-class="whatsapp"
-href="https://wa.me/22371032222?text=Mon%20num%C3%A9ro%20de%20t%C3%A9l%C3%A9phone%20%3A%20&utm_source=chatgpt.com"
-target="_blank"
-rel="noopener"
->
-Envoyer mon numéro sur WhatsApp
-</a>
-</div>
-
-<p class="notice">
-WhatsApp s'ouvrira avec le message « Mon numéro de téléphone : » déjà écrit.
-Inscris ton numéro dans le message puis appuie sur Envoyer.
-</p>
+  <button onclick="ouvrirWhatsApp()">Envoyer mon numéro sur WhatsApp</button>
+ </div>
+ <button class="secondary" onclick="showPage('home')">Retour à l'accueil</button>
 </section>
 
-</div>
+<section id="profile" class="page">
+ <div class="panel">
+  <h2>Mon profil</h2>
+  <p class="small">Pseudo</p><b id="profileName">Non connecté</b>
+  <p class="small">Jeu choisi</p><b id="profileGame">—</b>
+  <p class="small">Statut</p><b class="red">En attente de confirmation</b>
+  <button onclick="logout()">Déconnexion</button>
+  <button class="secondary" onclick="showPage('home')">Accueil</button>
+ </div>
+</section>
 
-<footer>ORVIX © 2026 - Tous droits réservés</footer>
+<footer>ORVIX © 2026 — Tous droits réservés</footer>
 
 <script>
-let selectedGame = "";
-let currentUser = null;
+let selectedGame="";
+let currentUser="";
 
-function showPage(pageId){
-document.querySelectorAll(".page").forEach(page=>{
-page.classList.remove("active");
-});
-document.getElementById(pageId).classList.add("active");
+function showPage(id){
+ document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
 }
 
-function selectGame(game){
-selectedGame=game;
-document.getElementById("selectedGameText").textContent=
-"Jeu sélectionné : "+game;
-showPage("register");
+function selectGame(element){
+ document.querySelectorAll(".game").forEach(game=>game.classList.remove("active"));
+ element.classList.add("active");
+ selectedGame=element.dataset.game;
+ document.getElementById("chosenGame").textContent=selectedGame;
+}
+
+function goRegister(){
+ if(!selectedGame){alert("Choisis d'abord un jeu.");return;}
+ showPage("register");
 }
 
 function createAccount(){
-const username=document.getElementById("username").value.trim();
-const password=document.getElementById("password").value;
-
-if(!username || !password){
-alert("Entre ton pseudo et ton mot de passe.");
-return;
+ const pseudo=document.getElementById("pseudo").value.trim();
+ const password=document.getElementById("password").value;
+ if(!pseudo||!password){alert("Remplis ton pseudo et ton mot de passe.");return;}
+ currentUser=pseudo;
+ document.getElementById("profileName").textContent=currentUser;
+ document.getElementById("profileGame").textContent=selectedGame;
+ showPage("payment");
 }
 
-currentUser={
-username:username,
-game:selectedGame,
-status:"En attente de traitement"
-};
-
-document.getElementById("username").value="";
-document.getElementById("password").value="";
-
-showPage("payment");
-}
-
-function showProfile(){
-if(!currentUser){
-showPage("register");
-return;
-}
-
-document.getElementById("profileName").textContent=
-currentUser.username;
-
-document.getElementById("profileGame").textContent=
-currentUser.game;
-
-document.getElementById("profileStatus").textContent=
-currentUser.status;
-
-showPage("profile");
+function ouvrirWhatsApp(){
+ const numero="22371032222";
+ const message=encodeURIComponent(
+  "Mon numéro de téléphone : \n\nMa demande sera prise en charge sous 15 minutes."
+ );
+ const lien="https://api.whatsapp.com/send?phone="+numero+"&text="+message;
+ window.location.assign(lien);
 }
 
 function logout(){
-currentUser=null;
-selectedGame="";
-showPage("home");
+ currentUser="";
+ selectedGame="";
+ document.getElementById("pseudo").value="";
+ document.getElementById("password").value="";
+ document.querySelectorAll(".game").forEach(game=>game.classList.remove("active"));
+ showPage("home");
 }
 </script>
-
 </body>
 </html>
